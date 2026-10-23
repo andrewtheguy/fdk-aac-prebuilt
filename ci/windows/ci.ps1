@@ -4,7 +4,7 @@
 # workspace's tests against each archive, and the e2e binary run and checked for what it
 # links.
 #
-# PowerShell 7. Installs nothing; the machine is provisioned by remotex's ci/windows/provision.ps1.
+# PowerShell 7. Installs nothing; the machine is provisioned by zDesk's ci/windows/provision.ps1.
 $ErrorActionPreference = 'Stop'
 Set-Location (Resolve-Path (Join-Path $PSScriptRoot '..\..')).Path
 $repo = (Get-Location).Path
