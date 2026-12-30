@@ -10,7 +10,7 @@ name: Build fdk-aac
 # (`./test-docker.sh`) and a Mac covers itself — so `targets: windows` is how the MSVC
 # archive gets exercised at all.
 #
-# `workflow_call` is ci.yml, which runs the x86_64 group on every push.
+# `workflow_call` is ci.yml, which runs the x86_64 group.
 on:
   workflow_dispatch:
     inputs:

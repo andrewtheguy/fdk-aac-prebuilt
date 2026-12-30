@@ -1,13 +1,13 @@
 name: CI
 
-# On every push and pull request, unlike build.yml, which is manual.
+# The quick check of a commit, run by hand like build.yml
+# (`gh workflow run ci.yml --ref <branch>`), never on a push.
 #
-# The distinction is what changes commit to commit. The *archives* change only when
+# What sets the two apart is what changes commit to commit. The *archives* change only when
 # fdk-aac.env or build.sh does — a deliberate act, followed by a deliberate `build.yml` run
-# — so rebuilding six of them on every push would be six runners proving that a pinned
-# tarball is still pinned. The *Rust crates, the generated files and the shell scripts*
-# change constantly, and nothing would check them unless somebody remembered to press a
-# button.
+# — so rebuilding six of them here would be six runners proving that a pinned tarball is
+# still pinned. The *Rust crates, the generated files and the shell scripts* change
+# constantly.
 #
 # So: the x86_64 Linux pair rather than all six targets, plus the checks that need no compiler.
 #
@@ -16,12 +16,7 @@ name: CI
 # build.rs's third resolution step is exercised by whoever runs `publish-private.sh` and then
 # builds a consumer, not here.
 on:
-  push:
-    # Documentation cannot break a build, and a README-only commit should not spend a runner
-    # proving it.
-    paths-ignore: ["**.md"]
-  pull_request:
-    paths-ignore: ["**.md"]
+  workflow_dispatch:
 
 permissions:
   contents: read
